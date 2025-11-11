@@ -157,46 +157,6 @@ body {
     transform: rotateX(-30deg) rotateY(45deg);
 }
 
-.box-face {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-}
-
-.box-top {
-    background: linear-gradient(135deg, #5eb3ff 0%, #3d95e6 100%);
-    transform: rotateX(90deg) translateZ(50px);
-    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.2);
-}
-
-.box-front {
-    background: linear-gradient(180deg, #4a9eff 0%, #2979cc 100%);
-    transform: translateZ(50px);
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
-}
-
-.box-right {
-    background: linear-gradient(180deg, #3d8de6 0%, #1f6bb8 100%);
-    transform: rotateY(90deg) translateZ(50px);
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
-}
-
-.box-bottom {
-    background: linear-gradient(135deg, #2979cc 0%, #1f6bb8 100%);
-    transform: rotateX(-90deg) translateZ(-50px);
-}
-
-.box-back {
-    background: linear-gradient(180deg, #3380d9 0%, #1f6bb8 100%);
-    transform: translateZ(-50px);
-}
-
-.box-left {
-    background: linear-gradient(180deg, #3d8de6 0%, #2979cc 100%);
-    transform: rotateY(-90deg) translateZ(50px);
-}
-
 .box.appearing {
     animation: boxAppear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
 }
@@ -323,14 +283,6 @@ body {
 .project-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
-}
-
-.project-image {
-    transition: transform var(--transition-fast);
-}
-
-.project-card:hover .project-image {
-    transform: scale(1.05);
 }
 
 /* Blog Cards */
@@ -840,36 +792,10 @@ body {
 /* ============================================
    15. PAGINACIÓN
    ============================================ */
-.pagination .page-link {
-    background: var(--white-05);
-    border: 1px solid var(--white-10);
-    color: #ffffff;
-}
-
-.pagination .page-link:hover {
-    background: rgba(74, 158, 255, 0.2);
-    border-color: var(--bs-primary);
-    color: #ffffff;
-}
 
 /* ============================================
    16. LINKS Y BOTONES PERSONALIZADOS
    ============================================ */
-.btn-link {
-    color: var(--white-80);
-    text-decoration: none;
-    transition: all var(--transition-fast);
-}
-
-.btn-link::before {
-    content: '→ ';
-    color: var(--bs-primary);
-}
-
-.btn-link:hover {
-    color: #ffffff;
-    transform: translateX(5px);
-}
 
 /* ============================================
    17. ANIMACIONES DE ENTRADA

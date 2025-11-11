@@ -1,21 +1,65 @@
-/* Sobrescribir variables de Bootstrap para tema oscuro */
+/* ============================================
+   1. VARIABLES Y CONFIGURACIÓN BASE
+   ============================================ */
 :root {
+    /* Colores principales */
     --bs-body-bg: #0a1628;
     --bs-body-color: #ffffff;
     --bs-primary: #4a9eff;
     --bs-secondary: #ff8c42;
+    
+    /* Colores adicionales */
+    --color-blue-light: #5eb3ff;
+    --color-blue-dark: #2979cc;
+    --color-orange-light: #ff8c42;
+    --color-orange-dark: #ff6b1a;
+    
+    /* Transparencias */
+    --white-03: rgba(255, 255, 255, 0.03);
+    --white-05: rgba(255, 255, 255, 0.05);
+    --white-08: rgba(255, 255, 255, 0.08);
+    --white-10: rgba(255, 255, 255, 0.1);
+    --white-50: rgba(255, 255, 255, 0.5);
+    --white-60: rgba(255, 255, 255, 0.6);
+    --white-80: rgba(255, 255, 255, 0.8);
+    
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, #4a9eff 0%, #2979cc 100%);
+    --gradient-secondary: linear-gradient(135deg, #ff8c42 0%, #ff6b1a 100%);
+    --gradient-hero: linear-gradient(135deg, #ffffff 0%, var(--bs-primary) 100%);
+    --gradient-bg: linear-gradient(135deg, #0a1628 0%, #1a2332 50%, #0f1923 100%);
+    
+    /* Gradientes para modales de blog */
+    --gradient-blue: linear-gradient(135deg, rgba(74, 158, 255, 0.98) 0%, rgba(41, 121, 204, 0.96) 100%);
+    --gradient-orange: linear-gradient(135deg, rgba(255, 135, 54, 0.97) 0%, rgba(255, 100, 26, 0.96) 100%);
+    --gradient-mixed: linear-gradient(135deg, rgba(74, 158, 255, 0.97) 0%, rgba(255, 140, 66, 0.96) 100%);
+    --gradient-cyan: linear-gradient(135deg, rgba(41, 121, 204, 0.97) 0%, rgba(74, 158, 255, 0.96) 100%);
+    --gradient-dual: linear-gradient(135deg, rgba(74, 158, 255, 0.97) 0%, rgba(255, 107, 26, 0.96) 100%);
+    
+    /* Sombras */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 25px rgba(74, 158, 255, 0.2);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 30px rgba(255, 152, 0, 0.8);
+    
+    /* Transiciones */
+    --transition-fast: 0.3s ease;
+    --transition-normal: 0.4s ease;
+    --transition-slow: 0.6s ease-out;
 }
 
 body {
-    background: linear-gradient(135deg, #0a1628 0%, #1a2332 50%, #0f1923 100%);
+    background: var(--gradient-bg);
     color: var(--bs-body-color);
     font-family: 'Courier New', monospace;
 }
 
-/* Navbar personalizado pero con Bootstrap */
+/* ============================================
+   2. NAVEGACIÓN (NAVBAR)
+   ============================================ */
 .navbar {
     background-color: transparent !important;
-    transition: all 0.3s;
+    transition: all var(--transition-fast);
 }
 
 .navbar.scrolled {
@@ -28,14 +72,14 @@ body {
     font-weight: 700;
 }
 
+.nav-link {
+    color: var(--white-80) !important;
+    transition: all var(--transition-fast);
+}
+
 .nav-link::before {
     content: '// ';
     color: var(--bs-primary);
-}
-
-.nav-link {
-    color: rgba(255, 255, 255, 0.8) !important;
-    transition: all 0.3s;
 }
 
 .nav-link:hover {
@@ -43,8 +87,9 @@ body {
     transform: translateY(-2px);
 }
 
-/* Hero usando utilidades de Bootstrap */
-
+/* ============================================
+   3. SECCIÓN HERO
+   ============================================ */
 .hero-section {
     min-height: 100vh;
 }
@@ -53,7 +98,7 @@ body {
     font-size: clamp(4rem, 12vw, 8rem);
     font-weight: 900;
     letter-spacing: 10px;
-    background: linear-gradient(135deg, #ffffff 0%, var(--bs-primary) 100%);
+    background: var(--gradient-hero);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -66,7 +111,9 @@ body {
     font-size: 1.2rem;
 }
 
-/* Animación de pelota rodando por cuadros */
+/* ============================================
+   4. MINIJUEGO - ANIMACIÓN DE PELOTA Y CUBOS
+   ============================================ */
 .game-container {
     position: absolute;
     width: 100%;
@@ -77,6 +124,7 @@ body {
     overflow: hidden;
 }
 
+/* Pelota */
 .ball {
     position: absolute;
     width: 50px;
@@ -88,60 +136,19 @@ body {
     z-index: 10;
 }
 
-/* Ajustes para móviles */
-@media (max-width: 768px) {
-    .hero-section {
-        padding-top: 70px;
-        min-height: 90vh;
-    }
-
-    .navbar {
-        background-color: rgba(10, 22, 40, 0.95) !important;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-    }
-
-    .hero-section h1 {
-        font-size: 2.5rem !important;
-        text-align: center;
-    }
-
-    .hero-section .lead {
-        text-align: center;
-    }
-
-    /* Ajuste del carrusel para móviles */
-    .carousel-image-placeholder {
-        height: 300px !important;
-    }
-}
-
-@media (max-width: 576px) {
-    .hero-section h1 {
-        font-size: 2rem !important;
-    }
-
-    .carousel-image-placeholder {
-        height: 250px !important;
-    }
-}
-
 @keyframes colorShift {
-
-    0%,
-    100% {
+    0%, 100% {
         background: radial-gradient(circle at 35% 35%, #ffeb3b, #ff9800, #ff5722);
     }
-
     33% {
         background: radial-gradient(circle at 35% 35%, #ff9800, #ff5722, #ffeb3b);
     }
-
     66% {
         background: radial-gradient(circle at 35% 35%, #ff5722, #ffeb3b, #ff9800);
     }
 }
 
+/* Cubo 3D */
 .box {
     position: absolute;
     width: 100px;
@@ -150,7 +157,6 @@ body {
     transform: rotateX(-30deg) rotateY(45deg);
 }
 
-/* Caras del cubo 3D */
 .box-face {
     position: absolute;
     width: 100px;
@@ -204,7 +210,6 @@ body {
         opacity: 0;
         transform: rotateX(-30deg) rotateY(45deg) scale(0) translateY(50px);
     }
-
     100% {
         opacity: 1;
         transform: rotateX(-30deg) rotateY(45deg) scale(1) translateY(0);
@@ -216,19 +221,49 @@ body {
         opacity: 1;
         transform: rotateX(-30deg) rotateY(45deg) scale(1) translateY(0);
     }
-
     100% {
         opacity: 0;
         transform: rotateX(-30deg) rotateY(45deg) scale(0) translateY(50px);
     }
 }
 
-/* Cards de Bootstrap personalizadas */
+/* ============================================
+   5. PARTÍCULAS DE FONDO
+   ============================================ */
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(74, 158, 255, 0.5);
+    border-radius: 50%;
+    animation: particleFloat 20s linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   6. CARDS (COMPONENTE BASE)
+   ============================================ */
 .card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--white-03);
+    border: 1px solid var(--white-10);
     border-radius: 0;
-    transition: all 0.4s;
+    transition: all var(--transition-normal);
     position: relative;
     overflow: hidden;
 }
@@ -240,12 +275,12 @@ body {
     left: 0;
     width: 3px;
     height: 0;
-    background: linear-gradient(180deg, var(--bs-primary), var(--bs-secondary));
-    transition: height 0.4s;
+    background: var(--gradient-primary);
+    transition: height var(--transition-normal);
 }
 
 .card:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--white-05);
     border-color: rgba(74, 158, 255, 0.3);
     transform: translateX(10px);
 }
@@ -259,10 +294,66 @@ body {
 }
 
 .card-text {
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--white-60);
 }
 
-/* Badges personalizados */
+/* Service Cards */
+.service-card {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(74, 158, 255, 0.3);
+}
+
+.service-icon {
+    transition: transform var(--transition-fast);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1);
+}
+
+/* Project Cards */
+.project-card {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.project-image {
+    transition: transform var(--transition-fast);
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.05);
+}
+
+/* Blog Cards */
+.blog-card {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.blog-image {
+    transition: transform var(--transition-fast);
+}
+
+.blog-card:hover .blog-image {
+    transform: scale(1.05);
+}
+
+/* ============================================
+   7. BADGES
+   ============================================ */
 .badge {
     background: transparent;
     color: var(--bs-body-color);
@@ -279,24 +370,9 @@ body {
     content: ' />';
 }
 
-/* Links personalizados */
-.btn-link {
-    color: rgba(255, 255, 255, 0.8);
-    text-decoration: none;
-    transition: all 0.3s;
-}
-
-.btn-link::before {
-    content: '→ ';
-    color: var(--bs-primary);
-}
-
-.btn-link:hover {
-    color: #ffffff;
-    transform: translateX(5px);
-}
-
-/* Sección título */
+/* ============================================
+   8. TÍTULOS DE SECCIÓN
+   ============================================ */
 .section-title::before {
     content: '{ ';
     color: var(--bs-primary);
@@ -307,94 +383,32 @@ body {
     color: var(--bs-primary);
 }
 
-/* Partículas */
-.particle {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: rgba(74, 158, 255, 0.5);
-    border-radius: 50%;
-    animation: particleFloat 20s linear infinite;
-}
-
-@keyframes particleFloat {
-    0% {
-        transform: translateY(100vh);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 1;
-    }
-
-    90% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-100vh) translateX(100px);
-        opacity: 0;
-    }
-}
-
-/* Service Cards */
-.service-card {
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 10px 30px rgba(74, 158, 255, 0.3);
-}
-
-.service-icon {
-    transition: transform 0.3s;
-}
-
-.service-card:hover .service-icon {
-    transform: scale(1.1);
-}
-
-/* Project Cards */
-.project-card {
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(74, 158, 255, 0.2);
-}
-
-.project-image {
-    transition: transform 0.3s;
-}
-
-.project-card:hover .project-image {
-    transform: scale(1.05);
-}
-
-/* Modals personalizados */
+/* ============================================
+   9. MODALES
+   ============================================ */
 .modal-content {
     background: rgba(10, 22, 40, 0.98);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--white-10);
     color: #ffffff;
     border-radius: 0.5rem;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-lg);
 }
 
 .modal-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--white-10);
 }
 
 .modal-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--white-10);
 }
 
 .btn-close {
     filter: invert(1);
 }
 
-/* Blog Modal Styles */
+/* ============================================
+   10. MODALES DE BLOG (DISEÑO AVANZADO)
+   ============================================ */
 .blog-modal-content {
     overflow: hidden;
     position: relative;
@@ -411,6 +425,7 @@ body {
     padding: 0 2rem 2.5rem;
 }
 
+/* Hero del modal */
 .blog-modal-hero {
     position: relative;
     width: 100%;
@@ -424,7 +439,7 @@ body {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 80%);
+    background: linear-gradient(180deg, var(--white-08) 0%, rgba(255, 255, 255, 0) 80%);
 }
 
 .blog-hero-frontend,
@@ -436,6 +451,7 @@ body {
     background: transparent;
 }
 
+/* Media container del modal */
 .blog-modal-media {
     position: relative;
     width: 100%;
@@ -445,14 +461,14 @@ body {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.45), inset 0 0 0 1px var(--white-08);
 }
 
 .blog-modal-media::before {
     content: '';
     position: absolute;
     inset: -35% -30% -45% -30%;
-    background: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+    background: radial-gradient(circle at 50% 10%, var(--white-50) 0%, transparent 70%);
     opacity: 0.45;
     pointer-events: none;
 }
@@ -485,26 +501,14 @@ body {
     filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.35));
 }
 
-.blog-media-blue {
-    background: linear-gradient(135deg, rgba(74, 158, 255, 0.98) 0%, rgba(41, 121, 204, 0.96) 100%);
-}
+/* Variantes de color para modales de blog */
+.blog-media-blue { background: var(--gradient-blue); }
+.blog-media-orange { background: var(--gradient-orange); }
+.blog-media-mixed { background: var(--gradient-mixed); }
+.blog-media-cyan { background: var(--gradient-cyan); }
+.blog-media-dual { background: var(--gradient-dual); }
 
-.blog-media-orange {
-    background: linear-gradient(135deg, rgba(255, 135, 54, 0.97) 0%, rgba(255, 100, 26, 0.96) 100%);
-}
-
-.blog-media-mixed {
-    background: linear-gradient(135deg, rgba(74, 158, 255, 0.97) 0%, rgba(255, 140, 66, 0.96) 100%);
-}
-
-.blog-media-cyan {
-    background: linear-gradient(135deg, rgba(41, 121, 204, 0.97) 0%, rgba(74, 158, 255, 0.96) 100%);
-}
-
-.blog-media-dual {
-    background: linear-gradient(135deg, rgba(74, 158, 255, 0.97) 0%, rgba(255, 107, 26, 0.96) 100%);
-}
-
+/* Botón de cierre del modal de blog */
 .blog-modal-close {
     position: absolute;
     top: 1.5rem;
@@ -513,7 +517,7 @@ body {
     height: 44px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--white-08);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -521,7 +525,7 @@ body {
     font-size: 1.6rem;
     line-height: 1;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transition-fast);
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
 }
 
@@ -540,6 +544,7 @@ body {
     outline-offset: 3px;
 }
 
+/* Metadata del modal de blog */
 .blog-modal-meta {
     display: flex;
     justify-content: center;
@@ -549,7 +554,7 @@ body {
     margin-top: 0.5rem;
     margin-bottom: 2.6rem;
     padding: 1.5rem 1.5rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--white-08);
 }
 
 .blog-modal-meta .badge {
@@ -582,6 +587,7 @@ body {
     white-space: nowrap;
 }
 
+/* Tipografía del modal de blog */
 .blog-modal-heading {
     text-align: center;
     font-size: 2.1rem;
@@ -604,7 +610,7 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    transition: all 0.3s ease;
+    transition: all var(--transition-fast);
 }
 
 .blog-modal-content ul li i {
@@ -612,110 +618,40 @@ body {
 }
 
 .blog-modal-content ul li:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: var(--white-08) !important;
     transform: translateX(5px);
     box-shadow: 0 4px 12px rgba(74, 158, 255, 0.2);
 }
 
 @keyframes floatIcon {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(0);
     }
-
     50% {
         transform: translateY(-16px);
     }
 }
 
-@media (max-width: 992px) {
-    .blog-modal-hero {
-        padding: 2.25rem 1.75rem 2.5rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .blog-modal-hero {
-        padding: 2rem 1.25rem 2.2rem;
-    }
-
-    .blog-modal-media {
-        min-height: 200px;
-    }
-
-    .blog-modal-meta {
-        margin-top: 1.25rem;
-        margin-bottom: 2.1rem;
-        padding: 1.4rem 1.1rem 0;
-    }
-
-    .blog-modal-close {
-        top: 1rem;
-        right: 1rem;
-        width: 40px;
-        height: 40px;
-    }
-
-    .blog-modal-heading {
-        font-size: 1.75rem;
-    }
-
-    .blog-modal-lead {
-        font-size: 1.05rem;
-        margin-bottom: 1.9rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .blog-modal-hero {
-        padding: 1.75rem 1rem 1.9rem;
-    }
-
-    .blog-modal-media {
-        min-height: 170px;
-        border-radius: 1rem;
-    }
-
-    .blog-modal-meta {
-        margin-top: 1.3rem;
-        margin-bottom: 1.9rem;
-        padding: 1.3rem 0.9rem 0;
-    }
-
-    .blog-modal-heading {
-        font-size: 1.55rem;
-    }
-
-    .blog-modal-lead {
-        font-size: 1rem;
-    }
-
-    .blog-modal-close {
-        width: 36px;
-        height: 36px;
-        font-size: 1.4rem;
-    }
-}
-
-/* Formularios personalizados */
+/* ============================================
+   11. FORMULARIOS
+   ============================================ */
 .form-control,
 .form-select {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--white-05);
+    border: 1px solid var(--white-10);
     color: #ffffff;
 }
 
 .form-control:focus,
 .form-select:focus {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--white-08);
     border-color: var(--bs-primary);
     color: #ffffff;
     box-shadow: 0 0 0 0.25rem rgba(74, 158, 255, 0.25);
 }
 
 .form-control::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--white-50);
 }
 
 .form-label {
@@ -723,12 +659,12 @@ body {
 }
 
 .input-group-text {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--white-05);
+    border: 1px solid var(--white-10);
     color: #ffffff;
 }
 
-/* Estilos para el select y sus opciones */
+/* Select personalizado */
 .form-select {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
     background-repeat: no-repeat;
@@ -736,7 +672,6 @@ body {
     background-size: 16px 12px;
 }
 
-/* Estilos para opciones del select */
 .form-select option {
     background: #0a1628 !important;
     color: #ffffff !important;
@@ -753,9 +688,11 @@ body {
     color: #ffffff !important;
 }
 
-/* Progress Bars personalizados */
+/* ============================================
+   12. PROGRESS BARS
+   ============================================ */
 .progress {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--white-10);
     height: 8px;
     border-radius: 4px;
 }
@@ -765,7 +702,9 @@ body {
     transition: width 1s ease-in-out;
 }
 
-/* Timeline */
+/* ============================================
+   13. TIMELINE
+   ============================================ */
 .timeline-item {
     position: relative;
 }
@@ -787,113 +726,9 @@ body {
     color: var(--bs-primary);
 }
 
-/* Blog Cards */
-.blog-card {
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.blog-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(74, 158, 255, 0.2);
-}
-
-.blog-image {
-    transition: transform 0.3s;
-}
-
-.blog-card:hover .blog-image {
-    transform: scale(1.05);
-}
-
 /* ============================================
-   ANIMACIONES DE ENTRADA PROFESIONALES
+   14. CARRUSEL
    ============================================ */
-
-/* Estado inicial - elementos ocultos */
-.fade-in-up,
-.slide-in-left,
-.slide-in-right,
-.scale-in,
-.rotate-in {
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* Animación fade-in-up (general para cards) */
-.fade-in-up {
-    transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
-}
-
-.fade-in-up.animate {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* Animación slide-in-left */
-.slide-in-left {
-    transform: translateX(-50px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
-}
-
-.slide-in-left.animate {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
-
-/* Animación slide-in-right */
-.slide-in-right {
-    transform: translateX(50px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
-}
-
-.slide-in-right.animate {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
-
-/* Animación scale-in */
-.scale-in {
-    transform: scale(0.8);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
-}
-
-.scale-in.animate {
-    opacity: 1;
-    visibility: visible;
-    transform: scale(1);
-}
-
-/* Animación rotate-in */
-.rotate-in {
-    transform: rotate(-5deg) scale(0.9);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
-}
-
-.rotate-in.animate {
-    opacity: 1;
-    visibility: visible;
-    transform: rotate(0deg) scale(1);
-}
-
-
-/* Paginación personalizada */
-.pagination .page-link {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-}
-
-.pagination .page-link:hover {
-    background: rgba(74, 158, 255, 0.2);
-    border-color: var(--bs-primary);
-    color: #ffffff;
-}
-
-/* Carousel personalizado */
 .carousel-control-prev,
 .carousel-control-next {
     width: auto;
@@ -933,7 +768,7 @@ body {
     height: 12px;
     border-radius: 50%;
     margin: 0 5px;
-    transition: all 0.3s ease;
+    transition: all var(--transition-fast);
     border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
@@ -944,13 +779,12 @@ body {
     border-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Estilos específicos para el carrusel del portafolio */
+/* Carrusel específico del portafolio */
 #projectCarousel .carousel-control-prev,
 #projectCarousel .carousel-control-next {
     transition: opacity 0.8s ease-in-out;
 }
 
-/* Controles del carrusel (chevrons limpios, sin fondo) */
 .portfolio-carousel-btn {
     background: none !important;
     border: none !important;
@@ -988,13 +822,134 @@ body {
     filter: drop-shadow(0 2px 8px rgba(74, 158, 255, 0.6));
 }
 
-/* Responsividad mejorada de la slide del portafolio */
 .portfolio-slide {
     aspect-ratio: 16 / 9;
     height: auto !important;
     max-height: 72vh;
 }
 
+.portfolio-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* ============================================
+   15. PAGINACIÓN
+   ============================================ */
+.pagination .page-link {
+    background: var(--white-05);
+    border: 1px solid var(--white-10);
+    color: #ffffff;
+}
+
+.pagination .page-link:hover {
+    background: rgba(74, 158, 255, 0.2);
+    border-color: var(--bs-primary);
+    color: #ffffff;
+}
+
+/* ============================================
+   16. LINKS Y BOTONES PERSONALIZADOS
+   ============================================ */
+.btn-link {
+    color: var(--white-80);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.btn-link::before {
+    content: '→ ';
+    color: var(--bs-primary);
+}
+
+.btn-link:hover {
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+/* ============================================
+   17. ANIMACIONES DE ENTRADA
+   ============================================ */
+
+/* Estado inicial - elementos ocultos */
+.fade-in-up,
+.slide-in-left,
+.slide-in-right,
+.scale-in,
+.rotate-in {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Fade-in-up */
+.fade-in-up {
+    transform: translateY(30px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow), visibility var(--transition-slow);
+}
+
+.fade-in-up.animate {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Slide-in-left */
+.slide-in-left {
+    transform: translateX(-50px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow), visibility var(--transition-slow);
+}
+
+.slide-in-left.animate {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Slide-in-right */
+.slide-in-right {
+    transform: translateX(50px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow), visibility var(--transition-slow);
+}
+
+.slide-in-right.animate {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Scale-in */
+.scale-in {
+    transform: scale(0.8);
+    transition: opacity var(--transition-slow), transform var(--transition-slow), visibility var(--transition-slow);
+}
+
+.scale-in.animate {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Rotate-in */
+.rotate-in {
+    transform: rotate(-5deg) scale(0.9);
+    transition: opacity var(--transition-slow), transform var(--transition-slow), visibility var(--transition-slow);
+}
+
+.rotate-in.animate {
+    opacity: 1;
+    visibility: visible;
+    transform: rotate(0deg) scale(1);
+}
+
+/* ============================================
+   18. RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablets y pantallas medianas */
 @media (max-width: 1200px) {
     .portfolio-slide {
         max-height: 70vh;
@@ -1005,32 +960,120 @@ body {
     .portfolio-slide {
         max-height: 64vh;
     }
+    
+    .blog-modal-hero {
+        padding: 2.25rem 1.75rem 2.5rem;
+    }
 }
 
+/* Tablets pequeñas */
 @media (max-width: 768px) {
+    .hero-section {
+        padding-top: 70px;
+        min-height: 90vh;
+    }
+
+    .navbar {
+        background-color: rgba(10, 22, 40, 0.95) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem !important;
+        text-align: center;
+    }
+
+    .hero-section .lead {
+        text-align: center;
+    }
+
+    .carousel-image-placeholder {
+        height: 300px !important;
+    }
+    
     .portfolio-slide {
         aspect-ratio: 4 / 3;
         max-height: 58vh;
     }
+    
+    .blog-modal-hero {
+        padding: 2rem 1.25rem 2.2rem;
+    }
+
+    .blog-modal-media {
+        min-height: 200px;
+    }
+
+    .blog-modal-meta {
+        margin-top: 1.25rem;
+        margin-bottom: 2.1rem;
+        padding: 1.4rem 1.1rem 0;
+    }
+
+    .blog-modal-close {
+        top: 1rem;
+        right: 1rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    .blog-modal-heading {
+        font-size: 1.75rem;
+    }
+
+    .blog-modal-lead {
+        font-size: 1.05rem;
+        margin-bottom: 1.9rem;
+    }
 }
 
+/* Móviles */
 @media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 2rem !important;
+    }
+
+    .carousel-image-placeholder {
+        height: 250px !important;
+    }
+    
     .portfolio-slide {
         aspect-ratio: 4 / 3;
         max-height: 52vh;
     }
+    
+    .blog-modal-hero {
+        padding: 1.75rem 1rem 1.9rem;
+    }
+
+    .blog-modal-media {
+        min-height: 170px;
+        border-radius: 1rem;
+    }
+
+    .blog-modal-meta {
+        margin-top: 1.3rem;
+        margin-bottom: 1.9rem;
+        padding: 1.3rem 0.9rem 0;
+    }
+
+    .blog-modal-heading {
+        font-size: 1.55rem;
+    }
+
+    .blog-modal-lead {
+        font-size: 1rem;
+    }
+
+    .blog-modal-close {
+        width: 36px;
+        height: 36px;
+        font-size: 1.4rem;
+    }
 }
 
-/* Imagen full-bleed y nítida */
-.portfolio-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
-}
-
+/* Pantallas grandes */
 @media (min-width: 1200px) {
     .hero-section {
         min-height: 100vh;
